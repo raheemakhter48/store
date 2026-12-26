@@ -2,6 +2,26 @@
    VESTIS Studio — Editorial Clothing Brand Shopify Theme (OS 2.0)
    ========================================================================== */
 
+:root {
+  --color-bg: #FAF9F7;
+  --color-surface: #F1EFEA;
+  --color-text: #141413;
+  --color-text-muted: #6B6760;
+  --color-border: #E2DED6;
+  --color-accent: #141413;
+  --color-accent-text: #FAF9F7;
+  --color-sale: #9B2C2C;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-heading-weight: 400;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body-weight: 400;
+  --container-max: 1400px;
+  --header-height: 72px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
 *,
 *::before,
 *::after {
@@ -1629,9 +1649,12 @@ p {
   position: relative;
   z-index: 2;
   width: min(94vw, 880px);
-  max-height: 92vh;
-  overflow-y: auto;
-  background: var(--color-bg);
+  max-height: 88vh;
+  overflow: hidden;
+  background: var(--color-bg, #FAF9F7);
+  color: var(--color-text, #141413);
+  border-radius: 4px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
   transform: translateY(16px) scale(0.98);
   opacity: 0;
   transition: all var(--transition);
@@ -1647,18 +1670,22 @@ p {
   top: 0.75rem;
   right: 0.75rem;
   z-index: 4;
-  background: rgba(250, 249, 247, 0.88);
+  background: #FAF9F7;
+  color: #141413;
   border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 
 .quick-view__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  max-height: 88vh;
 }
 
 .quick-view__media {
-  background: var(--color-surface);
-  aspect-ratio: 3 / 4;
+  background: var(--color-surface, #F1EFEA);
+  max-height: 88vh;
+  overflow: hidden;
 }
 
 .quick-view__media img {
@@ -1686,12 +1713,115 @@ p {
 }
 
 @media (max-width: 768px) {
+  .quick-view__panel {
+    overflow-y: auto;
+  }
+
   .quick-view__grid {
     grid-template-columns: 1fr;
+    max-height: none;
   }
 
   .quick-view__media {
     aspect-ratio: 4 / 3;
+    max-height: 44vh;
+  }
+}
+
+/* ==========================================================================
+   Luxury Motion & Scroll Reveal Animations
+   ========================================================================== */
+@keyframes hero-zoom {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes badge-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.55); }
+  100% { transform: scale(1); }
+}
+
+.hero__media img {
+  animation: hero-zoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero__eyebrow {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero__title {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.hero__subtitle {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.hero__actions {
+  animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
+.cart-count.is-pop {
+  animation: badge-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card,
+.collection-card,
+.lookbook-item,
+.testimonial-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(20, 20, 19, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__media img,
+  .hero__eyebrow,
+  .hero__title,
+  .hero__subtitle,
+  .hero__actions,
+  .cart-count.is-pop {
+    animation: none !important;
+  }
+
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 

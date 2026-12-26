@@ -69,6 +69,11 @@
     document.querySelectorAll('[data-cart-count]').forEach((el) => {
       el.textContent = count > 0 ? String(count) : '';
       el.setAttribute('data-count', String(count));
+      el.classList.remove('is-pop');
+      if (count > 0) {
+        void el.offsetWidth;
+        el.classList.add('is-pop');
+      }
     });
   }
 
@@ -452,15 +457,22 @@
         return;
       }
       if (e.target.closest('[data-qv-add]') && activeQvItem) {
+        const addBtn = e.target.closest('[data-qv-add]');
         const key = `${activeQvItem.id}_${activeQvSize}`;
         const items = getDemoCart();
         const existing = items.find((it) => it.key === key);
         if (existing) existing.quantity += 1;
         else items.push({ ...activeQvItem, key, size: activeQvSize, quantity: 1 });
         saveDemoCart(items);
-        toggleOverlay(qvModal, false);
+        if (addBtn) {
+          addBtn.textContent = 'Added ✓';
+        }
         renderDemoCartInDrawer();
-        if (cartDrawer) toggleOverlay(cartDrawer, true);
+        setTimeout(() => {
+          toggleOverlay(qvModal, false);
+          if (addBtn) addBtn.textContent = 'Add to Bag';
+          if (cartDrawer) toggleOverlay(cartDrawer, true);
+        }, 280);
         showToast(`${activeQvItem.title} (${activeQvSize}) added to bag`);
       }
     });
@@ -488,6 +500,30 @@
   /* Restore demo bag badge on load if any */
   if (getDemoCart().length > 0) {
     renderDemoCartInDrawer();
+  }
+
+  /* Scroll Reveal Animations */
+  const revealTargets = document.querySelectorAll(
+    '.section-head, .product-card, .collection-card, .split, .lookbook-item, .testimonial-card, .features-bar__item, .newsletter, .promo-banner__content'
+  );
+  if (revealTargets.length > 0 && 'IntersectionObserver' in window) {
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      const stagger = (idx % 4) * 70;
+      el.style.setProperty('--reveal-delay', `${stagger}ms`);
+    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealTargets.forEach((el) => observer.observe(el));
   }
 
   /* ESC to close overlays */

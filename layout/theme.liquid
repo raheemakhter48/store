@@ -25,21 +25,21 @@
     {{ settings.font_heading | font_face: font_display: 'swap' }}
     {{ settings.font_body | font_face: font_display: 'swap' }}
 
-    {% style %}
+    <style>
       :root {
-        --color-bg: {{ settings.color_background }};
-        --color-surface: {{ settings.color_surface }};
-        --color-text: {{ settings.color_text }};
-        --color-text-muted: {{ settings.color_text_muted }};
-        --color-border: {{ settings.color_border }};
-        --color-accent: {{ settings.color_accent }};
-        --color-accent-text: {{ settings.color_accent_text }};
-        --color-sale: {{ settings.color_sale }};
+        --color-bg: {{ settings.color_background | default: '#FAF9F7' }};
+        --color-surface: {{ settings.color_surface | default: '#F1EFEA' }};
+        --color-text: {{ settings.color_text | default: '#141413' }};
+        --color-text-muted: {{ settings.color_text_muted | default: '#6B6760' }};
+        --color-border: {{ settings.color_border | default: '#E2DED6' }};
+        --color-accent: {{ settings.color_accent | default: '#141413' }};
+        --color-accent-text: {{ settings.color_accent_text | default: '#FAF9F7' }};
+        --color-sale: {{ settings.color_sale | default: '#9B2C2C' }};
 
-        --font-heading: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
-        --font-heading-weight: {{ settings.font_heading.weight }};
-        --font-body: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
-        --font-body-weight: {{ settings.font_body.weight }};
+        --font-heading: {{ settings.font_heading.family | default: "'Cormorant Garamond'" }}, {{ settings.font_heading.fallback_families | default: "Georgia, serif" }};
+        --font-heading-weight: {{ settings.font_heading.weight | default: 400 }};
+        --font-body: {{ settings.font_body.family | default: "'Inter'" }}, {{ settings.font_body.fallback_families | default: "sans-serif" }};
+        --font-body-weight: {{ settings.font_body.weight | default: 400 }};
 
         --container-max: 1400px;
         --header-height: 72px;
@@ -47,7 +47,7 @@
         --radius-md: 4px;
         --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       }
-    {% endstyle %}
+    </style>
 
     {{ 'theme.css' | asset_url | stylesheet_tag }}
 
