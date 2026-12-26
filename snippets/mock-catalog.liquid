@@ -1,0 +1,111 @@
+{%- comment -%}
+  Renders a single mock product card with Quick View metadata.
+  Accepts:
+  - idx: {Number} 0-based index (0..7)
+{%- endcomment -%}
+
+{%- assign m_titles = "Oversized Oxford Shirt|Heavyweight Boxy Tee|Relaxed Linen Camp Shirt|Striped Knit Polo Shirt|Washed Charcoal Hoodie|Pleated Wide-Leg Trouser|Essential White Button-Down|Studio Black Crew Tee" | split: "|" -%}
+{%- assign m_cats = "Shirts|Tees|Shirts|Shirts|Hoodies|Trousers|Shirts|Tees" | split: "|" -%}
+{%- assign m_prices = "8900|4800|9500|11000|12500|14500|8500|4500" | split: "|" -%}
+{%- assign m_prices_fmt = "$89.00|$48.00|$95.00|$110.00|$125.00|$145.00|$85.00|$45.00" | split: "|" -%}
+{%- assign m_compare_fmt = "|$60.00||$135.00||$175.00||" | split: "|" -%}
+{%- assign m_badges = "New|Sale|New|Best Seller|New|Sale|Essential|New" | split: "|" -%}
+{%- assign m_imgs = "product-shirt-white.jpg|product-tee-black.jpg|product-shirt-olive.jpg|product-polo-stripe.jpg|product-hoodie.jpg|product-trouser.jpg|product-shirt-white.jpg|product-tee-black.jpg" | split: "|" -%}
+{%- assign m_sizes = "S,M,L,XL|S,M,L,XL|S,M,L,XL|S,M,L,XL|S,M,L,XL|30,32,34,36|S,M,L,XL|S,M,L,XL" | split: "|" -%}
+{%- assign m_descs = "Crisp off-white heavyweight 100% organic cotton button-down shirt with relaxed drop shoulders and mother-of-pearl buttons.|280 GSM combed cotton streetwear tee with a structured mock-rib collar and boxy cropped silhouette.|Breathable olive sage European flax linen short-sleeve shirt with an open camp collar for effortless drape.|Fine-gauge cotton knit polo in cream and espresso stripe with a relaxed fit and open collar placket.|Heavyweight 460 GSM garment-dyed fleece pullover hoodie in washed charcoal with double-lined hood.|Tailored double-pleat wide-leg trousers in sand wool-blend twill with crisp vertical drape.|Timeless tailored white cotton poplin shirt crafted for clean layering from studio to evening.|Everyday heavyweight crew neck t-shirt in jet black featuring reinforced stitching and soft enzyme wash." | split: "|" -%}
+
+{%- assign safe_idx = idx | modulo: 8 -%}
+{%- assign title = m_titles[safe_idx] -%}
+{%- assign cat = m_cats[safe_idx] -%}
+{%- assign price_cents = m_prices[safe_idx] -%}
+{%- assign price_fmt = m_prices_fmt[safe_idx] -%}
+{%- assign compare_fmt = m_compare_fmt[safe_idx] -%}
+{%- assign badge = m_badges[safe_idx] -%}
+{%- assign img_url = m_imgs[safe_idx] | asset_url -%}
+{%- assign sizes = m_sizes[safe_idx] -%}
+{%- assign desc = m_descs[safe_idx] -%}
+
+<article class="product-card" data-mock-card data-category="{{ cat | downcase }}">
+  <div class="product-card__media">
+    <button
+      type="button"
+      style="display:block;width:100%;height:100%;padding:0;border:none;background:none;cursor:pointer;"
+      data-quick-view
+      data-qv-id="demo-{{ safe_idx }}"
+      data-qv-title="{{ title | escape }}"
+      data-qv-category="{{ cat | escape }}"
+      data-qv-price="{{ price_fmt }}"
+      data-qv-cents="{{ price_cents }}"
+      data-qv-compare="{{ compare_fmt }}"
+      data-qv-image="{{ img_url }}"
+      data-qv-sizes="{{ sizes }}"
+      data-qv-desc="{{ desc | escape }}"
+      aria-label="Quick view {{ title | escape }}"
+    >
+      <img src="{{ img_url }}" alt="{{ title | escape }}" loading="lazy" width="720" height="960">
+    </button>
+
+    <div class="product-card__badges">
+      {%- if badge == 'Sale' -%}
+        <span class="badge badge--sale">{{ badge }}</span>
+      {%- elsif badge != blank -%}
+        <span class="badge">{{ badge }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="product-card__quick-add">
+      <button
+        type="button"
+        class="product-card__quick-btn"
+        data-quick-view
+        data-qv-id="demo-{{ safe_idx }}"
+        data-qv-title="{{ title | escape }}"
+        data-qv-category="{{ cat | escape }}"
+        data-qv-price="{{ price_fmt }}"
+        data-qv-cents="{{ price_cents }}"
+        data-qv-compare="{{ compare_fmt }}"
+        data-qv-image="{{ img_url }}"
+        data-qv-sizes="{{ sizes }}"
+        data-qv-desc="{{ desc | escape }}"
+      >
+        Quick View &amp; Add
+      </button>
+    </div>
+  </div>
+
+  <div class="product-card__vendor">{{ cat }}</div>
+  <div class="product-card__meta">
+    <h3 class="product-card__title">
+      <button
+        type="button"
+        style="padding:0;border:none;background:none;cursor:pointer;text-align:left;font-weight:500;"
+        data-quick-view
+        data-qv-id="demo-{{ safe_idx }}"
+        data-qv-title="{{ title | escape }}"
+        data-qv-category="{{ cat | escape }}"
+        data-qv-price="{{ price_fmt }}"
+        data-qv-compare="{{ compare_fmt }}"
+        data-qv-cents="{{ price_cents }}"
+        data-qv-image="{{ img_url }}"
+        data-qv-sizes="{{ sizes }}"
+        data-qv-desc="{{ desc | escape }}"
+      >
+        {{ title }}
+      </button>
+    </h3>
+    <div class="product-card__price">
+      {%- if compare_fmt != blank -%}
+        <span class="price--sale">{{ price_fmt }}</span>
+        <span class="price--compare">{{ compare_fmt }}</span>
+      {%- else -%}
+        <span>{{ price_fmt }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="product-card__swatches" aria-hidden="true">
+    <span class="swatch-dot" style="background:#FAF9F7;"></span>
+    <span class="swatch-dot" style="background:#141413;"></span>
+    <span class="swatch-dot" style="background:#6B705C;"></span>
+  </div>
+</article>

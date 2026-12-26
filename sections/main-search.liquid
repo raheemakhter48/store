@@ -10,23 +10,32 @@
       </form>
     </div>
 
-    {%- if search.performed -%}
-      {%- if search.results_count > 0 -%}
+    {%- if search.performed and search.results_count > 0 -%}
+      <p style="text-align:center;color:var(--color-text-muted);margin-bottom:2rem;">
+        {{ 'general.search.results_count' | t: count: search.results_count, terms: search.terms }}
+      </p>
+      <div class="product-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item, show_vendor: false, show_quick_add: true %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      {%- if search.performed -%}
         <p style="text-align:center;color:var(--color-text-muted);margin-bottom:2rem;">
-          {{ 'general.search.results_count' | t: count: search.results_count, terms: search.terms }}
+          {{ 'general.search.no_results' | t: terms: search.terms }} Explore our popular pieces below:
         </p>
-        <div class="product-grid">
-          {%- for item in search.results -%}
-            {%- if item.object_type == 'product' -%}
-              {% render 'product-card', product: item, show_vendor: false, show_quick_add: true %}
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
       {%- else -%}
-        <p style="text-align:center;color:var(--color-text-muted);padding:3rem 0;">
-          {{ 'general.search.no_results' | t: terms: search.terms }}
+        <p style="text-align:center;color:var(--color-text-muted);margin-bottom:2rem;">
+          Popular Pieces
         </p>
       {%- endif -%}
+      <div class="product-grid">
+        {%- for i in (0..3) -%}
+          {% render 'mock-catalog', idx: i %}
+        {%- endfor -%}
+      </div>
     {%- endif -%}
   </div>
 </section>

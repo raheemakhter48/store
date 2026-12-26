@@ -6,25 +6,29 @@
         <h1>{{ collection.title }}</h1>
         {%- if collection.description != blank -%}
           <div style="color: var(--color-text-muted);">{{ collection.description }}</div>
+        {%- elsif collection.products_count == 0 -%}
+          <p style="color: var(--color-text-muted);">
+            Explore our complete seasonal wardrobe — oversized shirts, heavyweight tees, fleece hoodies, and tailored trousers.
+          </p>
         {%- endif -%}
       </div>
 
-      <div class="collection-toolbar">
-        <span>{{ 'sections.collection.product_count' | t: count: collection.products_count }}</span>
-        <label style="display:flex;align-items:center;gap:0.6rem;">
-          <span>{{ 'sections.collection.sort_by' | t }}</span>
-          <select class="collection-sort" data-collection-sort>
-            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
-            {%- for option in collection.sort_options -%}
-              <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
-                {{ option.name }}
-              </option>
-            {%- endfor -%}
-          </select>
-        </label>
-      </div>
-
       {%- if collection.products_count > 0 -%}
+        <div class="collection-toolbar">
+          <span>{{ 'sections.collection.product_count' | t: count: collection.products_count }}</span>
+          <label style="display:flex;align-items:center;gap:0.6rem;">
+            <span>{{ 'sections.collection.sort_by' | t }}</span>
+            <select class="collection-sort" data-collection-sort>
+              {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+                  {{ option.name }}
+                </option>
+              {%- endfor -%}
+            </select>
+          </label>
+        </div>
+
         <div class="product-grid {% if section.settings.columns == '3' %}product-grid--3{% endif %}">
           {%- for product in collection.products -%}
             {% render 'product-card',
@@ -34,16 +38,31 @@
             %}
           {%- endfor -%}
         </div>
-      {%- else -%}
-        <p style="text-align:center;color:var(--color-text-muted);padding:4rem 0;">
-          {{ 'sections.collection.empty' | t }}
-        </p>
-      {%- endif -%}
 
-      {%- if paginate.pages > 1 -%}
-        <nav class="pagination" aria-label="Pagination">
-          {{ paginate | default_pagination }}
-        </nav>
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" aria-label="Pagination">
+            {{ paginate | default_pagination }}
+          </nav>
+        {%- endif -%}
+      {%- else -%}
+        <div class="filter-pills" data-mock-filters>
+          <button type="button" class="filter-pill is-active" data-filter="all">All (8)</button>
+          <button type="button" class="filter-pill" data-filter="shirts">Shirts</button>
+          <button type="button" class="filter-pill" data-filter="tees">Tees</button>
+          <button type="button" class="filter-pill" data-filter="hoodies">Hoodies</button>
+          <button type="button" class="filter-pill" data-filter="trousers">Trousers</button>
+        </div>
+
+        <div class="collection-toolbar">
+          <span data-mock-count>8 items</span>
+          <span style="font-size:0.75rem;">Showing Storefront Preview Catalog</span>
+        </div>
+
+        <div class="product-grid {% if section.settings.columns == '3' %}product-grid--3{% endif %}" data-mock-grid>
+          {%- for i in (0..7) -%}
+            {% render 'mock-catalog', idx: i %}
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
   </section>

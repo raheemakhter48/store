@@ -1,0 +1,38 @@
+<div class="quick-view" id="QuickViewModal" aria-hidden="true" role="dialog" aria-label="Product Quick View">
+  <div class="quick-view__backdrop" data-close-qv></div>
+  <div class="quick-view__panel">
+    <button type="button" class="icon-btn quick-view__close" data-close-qv aria-label="Close">
+      {% render 'icon', icon: 'close' %}
+    </button>
+
+    <div class="quick-view__grid">
+      <div class="quick-view__media">
+        <img src="" alt="" data-qv-image>
+      </div>
+
+      <div class="quick-view__info">
+        <span class="eyebrow" data-qv-category></span>
+        <h2 class="quick-view__title" data-qv-title></h2>
+        <div class="product-info__price" style="margin-bottom: 1.25rem;">
+          <span data-qv-price></span>
+          <span class="price--compare" data-qv-compare style="display:none;"></span>
+        </div>
+
+        <p class="product-info__desc" data-qv-desc style="margin-bottom: 1.25rem;"></p>
+
+        <div class="option-group">
+          <span class="option-group__label">Size</span>
+          <div class="option-pills" data-qv-sizes></div>
+        </div>
+
+        <button type="button" class="btn btn--full" data-qv-add>
+          Add to Bag
+        </button>
+
+        <p class="quick-view__note">
+          Demo preview item — import <strong>products_import.csv</strong> in Shopify Admin for live checkout.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

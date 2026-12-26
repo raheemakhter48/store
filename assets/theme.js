@@ -182,7 +182,11 @@
     btn.addEventListener('click', (e) => {
       if (!config.cartDrawerEnabled || !cartDrawer) return;
       e.preventDefault();
-      fetchCart();
+      if (getDemoCart().length > 0) {
+        renderDemoCartInDrawer();
+      } else {
+        fetchCart();
+      }
       toggleOverlay(cartDrawer, true);
     });
   });
@@ -304,12 +308,195 @@
     });
   }
 
+  /* Mock Catalog Filter Pills */
+  const mockFilterWrap = document.querySelector('[data-mock-filters]');
+  const mockGrid = document.querySelector('[data-mock-grid]');
+  const mockCountEl = document.querySelector('[data-mock-count]');
+  if (mockFilterWrap && mockGrid) {
+    mockFilterWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      const filter = btn.dataset.filter;
+      mockFilterWrap.querySelectorAll('.filter-pill').forEach((p) => p.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      let shown = 0;
+      mockGrid.querySelectorAll('[data-mock-card]').forEach((card) => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (mockCountEl) mockCountEl.textContent = `${shown} ${shown === 1 ? 'item' : 'items'}`;
+    });
+  }
+
+  /* Quick View Modal + Local Demo Bag (when no Shopify Admin products imported yet) */
+  const qvModal = document.getElementById('QuickViewModal');
+  const DEMO_CART_KEY = 'vestis_demo_cart_v1';
+  let activeQvItem = null;
+  let activeQvSize = 'M';
+
+  function getDemoCart() {
+    try {
+      return JSON.parse(sessionStorage.getItem(DEMO_CART_KEY) || '[]');
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveDemoCart(items) {
+    try {
+      sessionStorage.setItem(DEMO_CART_KEY, JSON.stringify(items));
+    } catch (e) {}
+  }
+
+  function renderDemoCartInDrawer() {
+    const items = getDemoCart();
+    if (!items.length || !cartDrawer) return false;
+    const totalCount = items.reduce((s, it) => s + it.quantity, 0);
+    const totalCents = items.reduce((s, it) => s + it.cents * it.quantity, 0);
+    updateCartBadges(totalCount);
+
+    const body = cartDrawer.querySelector('[data-cart-body]');
+    const subtotalEl = cartDrawer.querySelector('[data-cart-subtotal]');
+    const footerEl = cartDrawer.querySelector('[data-cart-footer]');
+    const shippingText = cartDrawer.querySelector('[data-shipping-text]');
+    const shippingFill = cartDrawer.querySelector('[data-shipping-fill]');
+
+    if (subtotalEl) subtotalEl.textContent = formatMoney(totalCents);
+    if (footerEl) footerEl.style.display = 'block';
+    if (shippingText && shippingFill && config.freeShippingThreshold > 0) {
+      const remaining = Math.max(0, config.freeShippingThreshold - totalCents);
+      const pct = Math.min(100, (totalCents / config.freeShippingThreshold) * 100);
+      shippingFill.style.width = pct + '%';
+      shippingText.textContent = remaining === 0
+        ? (config.strings.freeShippingUnlocked || 'Free shipping unlocked!')
+        : (config.strings.freeShippingRemaining || 'Add __AMOUNT__ more for free shipping.').replace('__AMOUNT__', formatMoney(remaining));
+    }
+
+    if (body) {
+      body.innerHTML = items.map((item) => `
+        <div class="cart-item">
+          <img class="cart-item__img" src="${item.image}" alt="${item.title.replace(/"/g, '&quot;')}">
+          <div>
+            <div class="cart-item__title">${item.title}</div>
+            <div class="cart-item__variant">Size: ${item.size} (Preview)</div>
+            <div class="cart-item__bottom">
+              <div class="qty-stepper">
+                <button type="button" data-demo-qty="${item.quantity - 1}" data-demo-key="${item.key}" aria-label="Decrease">−</button>
+                <span>${item.quantity}</span>
+                <button type="button" data-demo-qty="${item.quantity + 1}" data-demo-key="${item.key}" aria-label="Increase">+</button>
+              </div>
+              <span>${formatMoney(item.cents * item.quantity)}</span>
+            </div>
+            <button type="button" class="cart-item__remove" data-demo-qty="0" data-demo-key="${item.key}">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    return true;
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-quick-view]');
+    if (!trigger || !qvModal) return;
+    e.preventDefault();
+
+    const sizes = (trigger.dataset.qvSizes || 'S,M,L,XL').split(',');
+    activeQvSize = sizes[1] || sizes[0];
+    activeQvItem = {
+      id: trigger.dataset.qvId,
+      title: trigger.dataset.qvTitle,
+      category: trigger.dataset.qvCategory,
+      price: trigger.dataset.qvPrice,
+      cents: Number(trigger.dataset.qvCents || 0),
+      compare: trigger.dataset.qvCompare || '',
+      image: trigger.dataset.qvImage,
+      desc: trigger.dataset.qvDesc
+    };
+
+    qvModal.querySelector('[data-qv-image]').src = activeQvItem.image;
+    qvModal.querySelector('[data-qv-image]').alt = activeQvItem.title;
+    qvModal.querySelector('[data-qv-category]').textContent = activeQvItem.category;
+    qvModal.querySelector('[data-qv-title]').textContent = activeQvItem.title;
+    const qvPrice = qvModal.querySelector('[data-qv-price]');
+    const qvCompare = qvModal.querySelector('[data-qv-compare]');
+    qvPrice.textContent = activeQvItem.price;
+    qvPrice.classList.toggle('price--sale', Boolean(activeQvItem.compare));
+    if (activeQvItem.compare) {
+      qvCompare.textContent = activeQvItem.compare;
+      qvCompare.style.display = 'inline';
+    } else {
+      qvCompare.style.display = 'none';
+    }
+    qvModal.querySelector('[data-qv-desc]').textContent = activeQvItem.desc;
+
+    const sizesWrap = qvModal.querySelector('[data-qv-sizes]');
+    sizesWrap.innerHTML = sizes
+      .map((s) => `<button type="button" class="option-pill ${s === activeQvSize ? 'is-selected' : ''}" data-qv-size="${s}">${s}</button>`)
+      .join('');
+
+    toggleOverlay(qvModal, true);
+  });
+
+  if (qvModal) {
+    qvModal.addEventListener('click', (e) => {
+      if (e.target.closest('[data-close-qv]')) {
+        toggleOverlay(qvModal, false);
+        return;
+      }
+      const sizeBtn = e.target.closest('[data-qv-size]');
+      if (sizeBtn) {
+        qvModal.querySelectorAll('[data-qv-size]').forEach((b) => b.classList.remove('is-selected'));
+        sizeBtn.classList.add('is-selected');
+        activeQvSize = sizeBtn.dataset.qvSize;
+        return;
+      }
+      if (e.target.closest('[data-qv-add]') && activeQvItem) {
+        const key = `${activeQvItem.id}_${activeQvSize}`;
+        const items = getDemoCart();
+        const existing = items.find((it) => it.key === key);
+        if (existing) existing.quantity += 1;
+        else items.push({ ...activeQvItem, key, size: activeQvSize, quantity: 1 });
+        saveDemoCart(items);
+        toggleOverlay(qvModal, false);
+        renderDemoCartInDrawer();
+        if (cartDrawer) toggleOverlay(cartDrawer, true);
+        showToast(`${activeQvItem.title} (${activeQvSize}) added to bag`);
+      }
+    });
+  }
+
+  if (cartDrawer) {
+    cartDrawer.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-demo-qty]');
+      if (!btn) return;
+      const key = btn.dataset.demoKey;
+      const nextQty = Number(btn.dataset.demoQty);
+      let items = getDemoCart();
+      if (nextQty <= 0) {
+        items = items.filter((it) => it.key !== key);
+      } else {
+        const target = items.find((it) => it.key === key);
+        if (target) target.quantity = nextQty;
+      }
+      saveDemoCart(items);
+      if (items.length) renderDemoCartInDrawer();
+      else fetchCart();
+    });
+  }
+
+  /* Restore demo bag badge on load if any */
+  if (getDemoCart().length > 0) {
+    renderDemoCartInDrawer();
+  }
+
   /* ESC to close overlays */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       toggleOverlay(mobileNav, false);
       toggleOverlay(searchOverlay, false);
       toggleOverlay(cartDrawer, false);
+      toggleOverlay(qvModal, false);
     }
   });
 })();

@@ -27,60 +27,10 @@
           %}
         {%- endfor -%}
       {%- else -%}
-        {%- assign demo_titles = "Oversized Oxford Shirt,Heavyweight Boxy Tee,Relaxed Linen Camp Shirt,Striped Knit Polo Shirt,Washed Charcoal Hoodie,Pleated Wide-Leg Trouser,Essential White Button-Down,Studio Black Crew Tee" | split: "," -%}
-        {%- assign demo_prices = "$89.00,$48.00,$95.00,$110.00,$125.00,$145.00,$85.00,$45.00" | split: "," -%}
-        {%- assign demo_compare = ",$60.00,,$135.00,,$175.00,," | split: "," -%}
-        {%- assign demo_badges = "New,Sale,New,Best Seller,New,Sale,Essential,New" | split: "," -%}
-        {%- assign demo_images = "product-shirt-white.jpg,product-tee-black.jpg,product-shirt-olive.jpg,product-polo-stripe.jpg,product-hoodie.jpg,product-trouser.jpg,product-shirt-white.jpg,product-tee-black.jpg" | split: "," -%}
         {%- assign demo_offset = section.settings.demo_offset | default: 0 -%}
         {%- for i in (1..section.settings.products_to_show) -%}
           {%- assign idx = i | minus: 1 | plus: demo_offset | modulo: 8 -%}
-          {%- assign img_name = demo_images[idx] -%}
-          {%- assign badge_text = demo_badges[idx] -%}
-          {%- assign compare_price = demo_compare[idx] -%}
-          <article class="product-card">
-            <div class="product-card__media">
-              <a href="{{ routes.all_products_collection_url }}" aria-label="{{ demo_titles[idx] | escape }}">
-                <img
-                  src="{{ img_name | asset_url }}"
-                  alt="{{ demo_titles[idx] | escape }}"
-                  loading="lazy"
-                  width="720"
-                  height="960"
-                >
-              </a>
-              <div class="product-card__badges">
-                {%- if badge_text == 'Sale' -%}
-                  <span class="badge badge--sale">{{ badge_text }}</span>
-                {%- elsif badge_text != blank -%}
-                  <span class="badge">{{ badge_text }}</span>
-                {%- endif -%}
-              </div>
-              <div class="product-card__quick-add">
-                <a href="{{ routes.all_products_collection_url }}" class="product-card__quick-btn" style="display:block;text-align:center;">
-                  View Piece
-                </a>
-              </div>
-            </div>
-            <div class="product-card__meta">
-              <h3 class="product-card__title">
-                <a href="{{ routes.all_products_collection_url }}">{{ demo_titles[idx] }}</a>
-              </h3>
-              <div class="product-card__price">
-                {%- if compare_price != blank -%}
-                  <span class="price--sale">{{ demo_prices[idx] }}</span>
-                  <span class="price--compare">{{ compare_price }}</span>
-                {%- else -%}
-                  <span>{{ demo_prices[idx] }}</span>
-                {%- endif -%}
-              </div>
-            </div>
-            <div class="product-card__swatches" aria-hidden="true">
-              <span class="swatch-dot" style="background:#FAF9F7;"></span>
-              <span class="swatch-dot" style="background:#141413;"></span>
-              <span class="swatch-dot" style="background:#6B705C;"></span>
-            </div>
-          </article>
+          {% render 'mock-catalog', idx: idx %}
         {%- endfor -%}
       {%- endif -%}
     </div>
