@@ -1,0 +1,39 @@
+<section class="section-spacing">
+  <div class="container">
+    <div class="collection-header">
+      <span class="eyebrow">Search</span>
+      <h1>{{ search.terms | default: 'Search Our Store' }}</h1>
+      <form action="{{ routes.search_url }}" method="get" style="display:flex;gap:0.5rem;max-width:460px;margin:1.5rem auto 0;border-bottom:1px solid var(--color-text);padding-bottom:0.35rem;">
+        <input type="hidden" name="type" value="product">
+        <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" style="flex:1;border:none;background:transparent;outline:none;padding:0.4rem 0;">
+        <button type="submit" class="newsletter__submit">{{ 'general.accessibility.search' | t }}</button>
+      </form>
+    </div>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <p style="text-align:center;color:var(--color-text-muted);margin-bottom:2rem;">
+          {{ 'general.search.results_count' | t: count: search.results_count, terms: search.terms }}
+        </p>
+        <div class="product-grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item, show_vendor: false, show_quick_add: true %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p style="text-align:center;color:var(--color-text-muted);padding:3rem 0;">
+          {{ 'general.search.no_results' | t: terms: search.terms }}
+        </p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": []
+}
+{% endschema %}

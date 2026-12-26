@@ -1,0 +1,155 @@
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+<section class="section-spacing">
+  <div class="container">
+    <div class="product-page">
+      <div class="product-gallery">
+        <div class="product-gallery__main">
+          {%- if product.featured_media -%}
+            <img
+              data-gallery-main
+              src="{{ product.featured_media | image_url: width: 1200 }}"
+              alt="{{ product.featured_media.alt | default: product.title | escape }}"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+
+        {%- if product.media.size > 1 -%}
+          <div class="product-gallery__thumbs">
+            {%- for media in product.media -%}
+              <button
+                type="button"
+                class="product-gallery__thumb {% if forloop.first %}is-active{% endif %}"
+                data-gallery-thumb
+                data-src="{{ media | image_url: width: 1200 }}"
+                aria-label="View image {{ forloop.index }}"
+              >
+                <img src="{{ media | image_url: width: 300 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product-info">
+        {%- if product.vendor != blank -%}
+          <span class="eyebrow">{{ product.vendor }}</span>
+        {%- endif -%}
+        <h1 class="product-info__title" style="font-size: clamp(2rem, 3.2vw, 2.85rem);">{{ product.title }}</h1>
+
+        <div class="product-info__price">
+          <span data-product-price class="{% if current_variant.compare_at_price > current_variant.price %}price--sale{% endif %}">
+            {{ current_variant.price | money }}
+          </span>
+          <span
+            data-product-compare
+            class="price--compare"
+            {% unless current_variant.compare_at_price > current_variant.price %}style="display:none;"{% endunless %}
+          >
+            {{ current_variant.compare_at_price | money }}
+          </span>
+        </div>
+
+        {% form 'product', product, data-product-form: '' %}
+          <script type="application/json" data-product-variants>{{ product.variants | json }}</script>
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <div class="option-group" data-option-group data-option-index="{{ forloop.index0 }}">
+                <span class="option-group__label">{{ option.name }}</span>
+                <div class="option-pills">
+                  {%- for value in option.values -%}
+                    <button
+                      type="button"
+                      class="option-pill {% if option.selected_value == value %}is-selected{% endif %}"
+                      data-value="{{ value | escape }}"
+                    >
+                      {{ value }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <div class="product-form__qty-row">
+            <div class="product-qty">
+              <button type="button" data-qty-step="-1" aria-label="Decrease quantity">&minus;</button>
+              <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'sections.product.quantity' | t }}">
+              <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn--full"
+              data-add-btn
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {%- if current_variant.available -%}
+                {{ 'sections.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'sections.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </div>
+        {% endform %}
+
+        {%- if product.description != blank -%}
+          <div class="product-info__desc">{{ product.description }}</div>
+        {%- endif -%}
+
+        <div>
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger">
+              <span>{{ section.settings.accordion_1_title }}</span>
+              {% render 'icon', icon: 'plus' %}
+            </button>
+            <div class="accordion-panel">{{ section.settings.accordion_1_content }}</div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger">
+              <span>{{ section.settings.accordion_2_title }}</span>
+              {% render 'icon', icon: 'plus' %}
+            </button>
+            <div class="accordion-panel">{{ section.settings.accordion_2_content }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Information",
+  "settings": [
+    {
+      "type": "text",
+      "id": "accordion_1_title",
+      "label": "Accordion 1 title",
+      "default": "Fabric & Care"
+    },
+    {
+      "type": "textarea",
+      "id": "accordion_1_content",
+      "label": "Accordion 1 content",
+      "default": "Crafted from premium natural fibers. Dry clean or gentle cold wash. Lay flat to dry."
+    },
+    {
+      "type": "text",
+      "id": "accordion_2_title",
+      "label": "Accordion 2 title",
+      "default": "Shipping & Returns"
+    },
+    {
+      "type": "textarea",
+      "id": "accordion_2_content",
+      "label": "Accordion 2 content",
+      "default": "Complimentary express shipping on orders over $150. Easy 30-day returns and exchanges."
+    }
+  ]
+}
+{% endschema %}

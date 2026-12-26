@@ -1,0 +1,92 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <div style="display:flex;align-items:center;">
+      <button type="button" class="icon-btn site-header__menu-btn" data-open-menu aria-label="{{ 'general.accessibility.menu' | t }}">
+        {% render 'icon', icon: 'menu' %}
+      </button>
+
+      <nav class="site-header__nav" aria-label="Primary">
+        {%- for link in section.settings.menu.links -%}
+          <a href="{{ link.url }}" class="site-header__link">{{ link.title }}</a>
+        {%- else -%}
+          <a href="{{ routes.all_products_collection_url }}" class="site-header__link">Shop</a>
+          <a href="{{ routes.collections_url }}" class="site-header__link">Collections</a>
+          <a href="{{ routes.search_url }}" class="site-header__link">Search</a>
+        {%- endfor -%}
+      </nav>
+    </div>
+
+    <div class="site-header__logo">
+      <a href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+        {%- if settings.logo != blank -%}
+          <img
+            src="{{ settings.logo | image_url: width: 320 }}"
+            alt="{{ shop.name }}"
+            style="width: {{ settings.logo_width }}px; height: auto;"
+          >
+        {%- else -%}
+          <span class="site-header__brand">{{ section.settings.brand_text | default: shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <div class="site-header__actions">
+      <button type="button" class="icon-btn" data-open-search aria-label="{{ 'general.accessibility.search' | t }}">
+        {% render 'icon', icon: 'search' %}
+      </button>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="icon-btn" aria-label="Account">
+          {% render 'icon', icon: 'user' %}
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="icon-btn" data-open-cart aria-label="{{ 'sections.cart.title' | t }}">
+        {% render 'icon', icon: 'bag' %}
+        <span class="cart-count" data-cart-count data-count="{{ cart.item_count }}">{%- if cart.item_count > 0 -%}{{ cart.item_count }}{%- endif -%}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="MobileNav" aria-hidden="true">
+  <div class="mobile-nav__backdrop" data-close-menu></div>
+  <div class="mobile-nav__panel">
+    <div class="mobile-nav__head">
+      <span class="site-header__brand">{{ section.settings.brand_text | default: shop.name }}</span>
+      <button type="button" class="icon-btn" data-close-menu aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icon', icon: 'close' %}
+      </button>
+    </div>
+    <nav class="mobile-nav__links" aria-label="Mobile">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}" class="mobile-nav__link">{{ link.title }}</a>
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}" class="mobile-nav__link">Shop All</a>
+        <a href="{{ routes.collections_url }}" class="mobile-nav__link">Collections</a>
+        <a href="{{ routes.search_url }}" class="mobile-nav__link">Search</a>
+        <a href="{{ routes.cart_url }}" class="mobile-nav__link">Bag</a>
+      {%- endfor -%}
+    </nav>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_text",
+      "label": "Brand text (if no logo uploaded)",
+      "default": "VESTIS"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

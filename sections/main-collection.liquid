@@ -1,0 +1,89 @@
+{%- paginate collection.products by section.settings.products_per_page -%}
+  <section class="section-spacing">
+    <div class="container">
+      <div class="collection-header">
+        <span class="eyebrow">Collection</span>
+        <h1>{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}
+          <div style="color: var(--color-text-muted);">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+
+      <div class="collection-toolbar">
+        <span>{{ 'sections.collection.product_count' | t: count: collection.products_count }}</span>
+        <label style="display:flex;align-items:center;gap:0.6rem;">
+          <span>{{ 'sections.collection.sort_by' | t }}</span>
+          <select class="collection-sort" data-collection-sort>
+            {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>
+                {{ option.name }}
+              </option>
+            {%- endfor -%}
+          </select>
+        </label>
+      </div>
+
+      {%- if collection.products_count > 0 -%}
+        <div class="product-grid {% if section.settings.columns == '3' %}product-grid--3{% endif %}">
+          {%- for product in collection.products -%}
+            {% render 'product-card',
+              product: product,
+              show_vendor: section.settings.show_vendor,
+              show_quick_add: section.settings.show_quick_add
+            %}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p style="text-align:center;color:var(--color-text-muted);padding:4rem 0;">
+          {{ 'sections.collection.empty' | t }}
+        </p>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination" aria-label="Pagination">
+          {{ paginate | default_pagination }}
+        </nav>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Desktop columns",
+      "default": "4",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show quick add button",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,17 @@
+{
+  "current": {
+    "logo_width": 130,
+    "color_background": "#FAF9F7",
+    "color_surface": "#F1EFEA",
+    "color_text": "#141413",
+    "color_text_muted": "#6B6760",
+    "color_border": "#E2DED6",
+    "color_accent": "#141413",
+    "color_accent_text": "#FAF9F7",
+    "color_sale": "#9B2C2C",
+    "font_heading": "cormorant_garamond_n4",
+    "font_body": "inter_n4",
+    "enable_cart_drawer": true,
+    "free_shipping_threshold": 150
+  }
+}

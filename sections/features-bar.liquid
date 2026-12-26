@@ -1,0 +1,49 @@
+<section class="features-bar">
+  <div class="container">
+    <div class="features-bar__grid">
+      {%- for block in section.blocks -%}
+        <div class="features-bar__item" {{ block.shopify_attributes }}>
+          <h3 class="features-bar__title">{{ block.settings.title }}</h3>
+          <p class="features-bar__desc">{{ block.settings.description }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Features",
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Complimentary Shipping"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Free express delivery on orders over $150."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Features",
+      "blocks": [
+        { "type": "feature", "settings": { "title": "Free Express Shipping", "description": "Complimentary delivery on orders over $150." } },
+        { "type": "feature", "settings": { "title": "30-Day Returns", "description": "Simple, complimentary exchanges and returns." } },
+        { "type": "feature", "settings": { "title": "Natural Fabrics", "description": "Responsibly sourced cotton, wool, and linen." } },
+        { "type": "feature", "settings": { "title": "Secure Checkout", "description": "Encrypted payments & buyer protection." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
