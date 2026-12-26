@@ -29,6 +29,12 @@
               alt="{{ col.title | escape }}"
               loading="lazy"
             >
+          {%- elsif block.settings.fallback_asset != blank -%}
+            <img
+              src="{{ block.settings.fallback_asset | asset_url }}"
+              alt="{{ block.settings.title | default: col.title | escape }}"
+              loading="lazy"
+            >
           {%- else -%}
             {%- assign svg_idx = forloop.index | modulo: 6 | plus: 1 -%}
             {{ 'collection-' | append: svg_idx | placeholder_svg_tag }}
@@ -80,6 +86,11 @@
           "type": "text",
           "id": "title",
           "label": "Custom title"
+        },
+        {
+          "type": "text",
+          "id": "fallback_asset",
+          "label": "Fallback theme asset filename"
         }
       ]
     }

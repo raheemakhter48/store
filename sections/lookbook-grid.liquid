@@ -20,6 +20,12 @@
               alt="{{ block.settings.caption | escape }}"
               loading="lazy"
             >
+          {%- elsif block.settings.fallback_asset != blank -%}
+            <img
+              src="{{ block.settings.fallback_asset | asset_url }}"
+              alt="{{ block.settings.caption | escape }}"
+              loading="lazy"
+            >
           {%- else -%}
             {%- assign svg_idx = forloop.index | modulo: 2 | plus: 1 -%}
             {{ 'lifestyle-' | append: svg_idx | placeholder_svg_tag }}
@@ -80,6 +86,11 @@
           "type": "url",
           "id": "link",
           "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "fallback_asset",
+          "label": "Fallback theme asset filename"
         }
       ]
     }

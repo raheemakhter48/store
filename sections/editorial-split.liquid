@@ -7,7 +7,11 @@
         loading="lazy"
       >
     {%- else -%}
-      {{ 'lifestyle-2' | placeholder_svg_tag }}
+      <img
+        src="{{ 'banner-collection.jpg' | asset_url }}"
+        alt="{{ section.settings.heading | escape }}"
+        loading="lazy"
+      >
     {%- endif -%}
   </div>
 

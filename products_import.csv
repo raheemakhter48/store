@@ -1,0 +1,21 @@
+Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Grams,Variant Inventory Tracker,Variant Inventory Qty,Variant Inventory Policy,Variant Fulfillment Service,Variant Price,Variant Compare At Price,Variant Requires Shipping,Variant Taxable,Status
+oversized-oxford-shirt,Oversized Oxford Shirt,"<p>Crisp off-white heavyweight 100% organic cotton button-down shirt with relaxed drop shoulders and mother-of-pearl buttons.</p>",VESTIS,Apparel & Accessories > Clothing > Shirts & Tops,Shirts,"shirts, button-down, new, white",TRUE,Size,S,VST-OXF-S,320,shopify,25,deny,manual,89.00,,TRUE,TRUE,active
+oversized-oxford-shirt,,,,,,,,Size,M,VST-OXF-M,330,shopify,30,deny,manual,89.00,,TRUE,TRUE,active
+oversized-oxford-shirt,,,,,,,,Size,L,VST-OXF-L,345,shopify,25,deny,manual,89.00,,TRUE,TRUE,active
+oversized-oxford-shirt,,,,,,,,Size,XL,VST-OXF-XL,360,shopify,15,deny,manual,89.00,,TRUE,TRUE,active
+heavyweight-boxy-tee,Heavyweight Boxy Tee,"<p>280 GSM combed cotton streetwear tee with a structured mock-rib collar and boxy cropped silhouette.</p>",VESTIS,Apparel & Accessories > Clothing > Shirts & Tops,T-Shirts,"tees, shirts, sale, black, essentials",TRUE,Size,S,VST-TEE-S,260,shopify,40,deny,manual,48.00,60.00,TRUE,TRUE,active
+heavyweight-boxy-tee,,,,,,,,Size,M,VST-TEE-M,270,shopify,45,deny,manual,48.00,60.00,TRUE,TRUE,active
+heavyweight-boxy-tee,,,,,,,,Size,L,VST-TEE-L,285,shopify,35,deny,manual,48.00,60.00,TRUE,TRUE,active
+heavyweight-boxy-tee,,,,,,,,Size,XL,VST-TEE-XL,300,shopify,20,deny,manual,48.00,60.00,TRUE,TRUE,active
+relaxed-linen-camp-shirt,Relaxed Linen Camp Shirt,"<p>Breathable olive sage European flax linen short-sleeve shirt with an open camp collar for warm-weather ease.</p>",VESTIS,Apparel & Accessories > Clothing > Shirts & Tops,Shirts,"shirts, linen, new, olive",TRUE,Size,S,VST-LIN-S,240,shopify,20,deny,manual,95.00,,TRUE,TRUE,active
+relaxed-linen-camp-shirt,,,,,,,,Size,M,VST-LIN-M,250,shopify,25,deny,manual,95.00,,TRUE,TRUE,active
+relaxed-linen-camp-shirt,,,,,,,,Size,L,VST-LIN-L,260,shopify,20,deny,manual,95.00,,TRUE,TRUE,active
+striped-knit-polo-shirt,Striped Knit Polo Shirt,"<p>Fine-gauge cotton knit polo in cream and espresso stripe with a relaxed drape and open placket.</p>",VESTIS,Apparel & Accessories > Clothing > Shirts & Tops,Polo Shirts,"shirts, polo, knitwear, best-seller",TRUE,Size,S,VST-POL-S,310,shopify,18,deny,manual,110.00,135.00,TRUE,TRUE,active
+striped-knit-polo-shirt,,,,,,,,Size,M,VST-POL-M,320,shopify,24,deny,manual,110.00,135.00,TRUE,TRUE,active
+striped-knit-polo-shirt,,,,,,,,Size,L,VST-POL-L,335,shopify,18,deny,manual,110.00,135.00,TRUE,TRUE,active
+washed-charcoal-hoodie,Washed Charcoal Hoodie,"<p>Heavyweight 460 GSM garment-dyed fleece pullover hoodie in washed charcoal with double-lined hood.</p>",VESTIS,Apparel & Accessories > Clothing > Outerwear,Hoodies,"hoodies, fleece, new, charcoal",TRUE,Size,S,VST-HOD-S,680,shopify,20,deny,manual,125.00,,TRUE,TRUE,active
+washed-charcoal-hoodie,,,,,,,,Size,M,VST-HOD-M,700,shopify,25,deny,manual,125.00,,TRUE,TRUE,active
+washed-charcoal-hoodie,,,,,,,,Size,L,VST-HOD-L,730,shopify,20,deny,manual,125.00,,TRUE,TRUE,active
+pleated-wide-leg-trouser,Pleated Wide-Leg Trouser,"<p>Tailored double-pleat wide-leg trousers in sand wool-blend twill with crisp vertical drape.</p>",VESTIS,Apparel & Accessories > Clothing > Pants,Trousers,"trousers, tailoring, sale, sand",TRUE,Size,30,VST-TRS-30,490,shopify,15,deny,manual,145.00,175.00,TRUE,TRUE,active
+pleated-wide-leg-trouser,,,,,,,,Size,32,VST-TRS-32,510,shopify,20,deny,manual,145.00,175.00,TRUE,TRUE,active
+pleated-wide-leg-trouser,,,,,,,,Size,34,VST-TRS-34,530,shopify,15,deny,manual,145.00,175.00,TRUE,TRUE,active
