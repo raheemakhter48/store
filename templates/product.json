@@ -2,7 +2,9 @@
   "sections": {
     "main": {
       "type": "main-product",
-      "settings": {}
+      "settings": {
+        "show_vendor": true
+      }
     },
     "related": {
       "type": "featured-collection",

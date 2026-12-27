@@ -1,4 +1,7 @@
 {%- assign collection = section.settings.collection -%}
+{%- if collection == blank and collections.all.products_count > 0 -%}
+  {%- assign collection = collections.all -%}
+{%- endif -%}
 <section class="section-spacing">
   <div class="container">
     <div class="section-head">
@@ -63,9 +66,9 @@
       "id": "products_to_show",
       "label": "Products to show",
       "min": 4,
-      "max": 12,
+      "max": 24,
       "step": 4,
-      "default": 4
+      "default": 12
     },
     {
       "type": "select",
