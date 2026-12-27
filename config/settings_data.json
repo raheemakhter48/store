@@ -1,17 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
-    "logo_width": 130,
-    "color_background": "#FAF9F7",
-    "color_surface": "#F1EFEA",
-    "color_text": "#141413",
-    "color_text_muted": "#6B6760",
-    "color_border": "#E2DED6",
-    "color_accent": "#141413",
-    "color_accent_text": "#FAF9F7",
-    "color_sale": "#9B2C2C",
-    "font_heading": "cormorant_garamond_n4",
-    "font_body": "inter_n4",
-    "enable_cart_drawer": true,
-    "free_shipping_threshold": 150
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "show_announcement": true,
+          "text": "Complimentary worldwide shipping on orders over $150 — New Season Drop",
+          "link": ""
+        }
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "brand_text": "VESTIS",
+          "menu": "main-menu"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "brand_text": "VESTIS",
+          "description": "Contemporary silhouettes crafted with enduring fabrics. Designed for effortless everyday elegance."
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "12247316426479902237": {
+        "type": "shopify://apps/vestis/blocks/studio-embed/01a2b952-64ca-7f21-828e-195397925ed2",
+        "disabled": false,
+        "settings": {}
+      }
+    }
   }
 }
