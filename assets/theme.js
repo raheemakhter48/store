@@ -521,9 +521,16 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.02, rootMargin: '0px 0px 40px 0px' }
     );
     revealTargets.forEach((el) => observer.observe(el));
+    /* Safety fallback: ensure nothing ever stays hidden */
+    setTimeout(() => {
+      revealTargets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 120) el.classList.add('is-visible');
+      });
+    }, 600);
   }
 
   /* ESC to close overlays */
